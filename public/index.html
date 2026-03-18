@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Ticketing System Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>IT Support Dashboard</h1>
+            <div class="stats">
+                <div class="stat-card pending">
+                    <h2 id="countPending">0</h2>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-card progress">
+                    <h2 id="countProgress">0</h2>
+                    <p>In Progress</p>
+                </div>
+                <div class="stat-card resolved">
+                    <h2 id="countResolved">0</h2>
+                    <p>Resolved</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <section class="form-section">
+                <h3>Create New Ticket</h3>
+                <form id="ticketForm">
+                    <label>Employee Name</label>
+                    <input type="text" id="employeeName" required>
+
+                    <label>Department</label>
+                    <select id="department" required>
+                        <option value="" disabled selected>Select Department...</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Accounting">Accounting</option>
+                        <option value="Purchasing">Purchasing</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Executive / Management">Executive / Management</option>
+                    </select>
+
+                    <label>Issue Category</label>
+                    <select id="issueType" required>
+                        <option value="Hardware/PC">Hardware / PC</option>
+                        <option value="Network/Internet">Network / Internet</option>
+                        <option value="Software/Account">Software / Account</option>
+                        <option value="UPS/Power">UPS / Power</option>
+                    </select>
+
+                    <label>Priority Level</label>
+                    <select id="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Normal" selected>Normal</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+
+                    <label>Issue Description</label>
+                    <textarea id="description" rows="5" required></textarea>
+
+                    <button type="submit" class="btn-submit">Submit Ticket</button>
+                </form>
+            </section>
+
+            <section class="list-section">
+                <div class="list-header">
+                    <h3>Active Tickets</h3>
+                    <input type="text" id="searchInput" placeholder="Search ID, Name, or Dept...">
+                </div>
+                <div id="ticketList" class="ticket-list">
+                    </div>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
